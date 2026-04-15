@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nykaa — Redefine Beautiful</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #C8003F;
+    --nykaahotpink: #9E1547;
+    --gold: #C9A96E;
+    --gold-light: #E2C99A;
+    --cream: #FDF8F3;
+    --dark: #0E0608;
+    --charcoal: #1C1216;
+    --muted: #7A6570;
+    --white: #FFFFFF;
+    --border: rgba(201,169,110,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    padding: 18px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(14,6,8,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; letter-spacing: 0.2em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rose); font-style: italic; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--rose); color: #fff; border: none;
+    padding: 10px 28px; font-family: 'Jost', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--rose-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; height: 100vh; min-height: 680px;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 70% 80% at 70% 50%, rgba(200,0,63,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 20% 80%, rgba(201,169,110,0.10) 0%, transparent 60%),
+      linear-gradient(135deg, #0E0608 0%, #1C0A10 50%, #0E0608 100%);
+  }
+  .hero-img {
+    position: absolute; right: 0; top: 0; height: 100%; width: 55%;
+    object-fit: cover; object-position: center top;
+    mask-image: linear-gradient(to left, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 40%, transparent 100%);
+    opacity: 0.75;
+  }
+  .hero-content {
+    position: relative; z-index: 2; padding: 0 60px;
+    max-width: 620px;
+    animation: fadeUp 1.2s ease forwards;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--white); margin-bottom: 24px;
+  }
+  .hero-title em { color: var(--rose); font-style: italic; }
+  .hero-sub {
+    font-size: 0.85rem; font-weight: 200; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.55); line-height: 1.9;
+    margin-bottom: 44px; max-width: 420px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rose); color: #fff; border: none;
+    padding: 16px 40px; font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rose-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 16px 40px; font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--dark); transform: translateY(-2px); }
+  .hero-stats {
+    position: absolute; bottom: 60px; left: 60px; z-index: 2;
+    display: flex; gap: 60px;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--gold);
+  }
+  .stat-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 110px 60px; }
+  .section-tag {
+    font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::before { content:''; width:32px; height:1px; background:var(--gold); display:block; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 300; color: var(--white); margin-bottom: 16px; line-height: 1.15;
+  }
+  .section-title em { color: var(--rose); font-style: italic; }
+  .section-sub {
+    font-size: 0.82rem; color: var(--muted); line-height: 1.9; max-width: 540px;
+    font-weight: 200; letter-spacing: 0.04em;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: var(--rose); padding: 14px 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 80px; width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.62rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: rgba(255,255,255,0.85); white-space: nowrap;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .marquee-item::after { content:'✦'; color: rgba(255,255,255,0.5); }
+
+  /* ─── CATEGORIES ─── */
+  .categories { background: var(--charcoal); }
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    margin-top: 60px; border: 1px solid var(--border);
+  }
+  .cat-card {
+    position: relative; overflow: hidden; aspect-ratio: 3/4;
+    cursor: pointer;
+  }
+  .cat-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .cat-card:hover img { transform: scale(1.06); }
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(14,6,8,0.85) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px 24px;
+  }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; color: var(--white);
+    margin-bottom: 6px;
+  }
+  .cat-count { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .cat-card::before {
+    content: ''; position: absolute; inset: 0; z-index: 2;
+    border: 1px solid transparent; transition: border-color 0.3s;
+  }
+  .cat-card:hover::before { border-color: var(--gold); }
+
+  /* ─── FEATURED PRODUCTS ─── */
+  .products { background: var(--dark); }
+  .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .product-card {
+    background: var(--charcoal); position: relative; overflow: hidden;
+    cursor: pointer; transition: transform 0.4s;
+  }
+  .product-card:hover { transform: translateY(-6px); }
+  .product-img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .product-badge {
+    position: absolute; top: 18px; left: 18px;
+    background: var(--rose); color: #fff;
+    font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 5px 12px;
+  }
+  .product-info { padding: 22px 24px 28px; border-top: 1px solid var(--border); }
+  .product-brand { font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 300; color: var(--white); margin-bottom: 12px; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-size: 0.85rem; color: var(--white); font-weight: 400; }
+  .product-price s { color: var(--muted); font-size: 0.75rem; margin-right: 6px; }
+  .product-add {
+    background: transparent; border: 1px solid var(--gold); color: var(--gold);
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 8px 18px; cursor: pointer; transition: all 0.3s;
+    font-family: 'Jost', sans-serif;
+  }
+  .product-add:hover { background: var(--gold); color: var(--dark); }
+
+  /* ─── RITUAL SECTION ─── */
+  .ritual {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    padding: 0;
+  }
+  .ritual-img { height: 600px; object-fit: cover; width: 100%; display: block; }
+  .ritual-content {
+    padding: 80px 70px; display: flex; flex-direction: column;
+    justify-content: center; background: var(--cream);
+  }
+  .ritual-content .section-tag { color: var(--rose); }
+  .ritual-content .section-tag::before { background: var(--rose); }
+  .ritual-content .section-title { color: var(--dark); }
+  .ritual-content .section-sub { color: #5a4a52; }
+  .ritual-steps { margin-top: 44px; display: flex; flex-direction: column; gap: 24px; }
+  .ritual-step { display: flex; gap: 20px; align-items: flex-start; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--rose);
+    line-height: 1; min-width: 48px;
+  }
+  .step-text h4 { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dark); margin-bottom: 4px; }
+  .step-text p { font-size: 0.8rem; color: #7a6570; line-height: 1.7; font-weight: 200; }
+  .ritual-content .btn-primary { margin-top: 44px; align-self: flex-start; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: #110609; text-align: center; }
+  .testimonials .section-tag { justify-content: center; }
+  .testimonials .section-tag::before { display: none; }
+  .testimonials .section-title { text-align: center; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    margin-top: 64px;
+  }
+  .testi-card {
+    background: var(--charcoal); padding: 44px 36px; text-align: left;
+    border: 1px solid transparent; transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: var(--border); }
+  .testi-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 20px; letter-spacing: 4px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 300; color: var(--white);
+    line-height: 1.6; font-style: italic; margin-bottom: 28px;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    object-fit: cover; border: 1px solid var(--border);
+  }
+  .testi-name { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .testi-loc { font-size: 0.65rem; color: var(--muted); }
+
+  /* ─── LEAD FORM ─── */
+  .lead-form-section {
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    padding: 0; overflow: hidden;
+  }
+  .form-visual {
+    position: relative; overflow: hidden;
+    min-height: 640px;
+  }
+  .form-visual-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .form-visual-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(200,0,63,0.45), rgba(14,6,8,0.6));
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 52px 48px;
+  }
+  .form-visual-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: #fff; line-height: 1.15;
+  }
+  .form-visual-text em { color: var(--gold-light); font-style: italic; }
+  .form-visual-sub { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 12px; font-weight: 200; letter-spacing: 0.05em; }
+  .form-panel { padding: 72px 60px; display: flex; flex-direction: column; justify-content: center; }
+  .form-panel .section-tag { margin-bottom: 10px; }
+  .form-panel .section-title { font-size: 2.2rem; margin-bottom: 8px; }
+  .form-panel .section-sub { margin-bottom: 40px; font-size: 0.78rem; }
+  .lead-form { display: flex; flex-direction: column; gap: 18px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-label {
+    font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .field-input, .field-select {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--white); padding: 14px 18px;
+    font-family: 'Jost', sans-serif; font-size: 0.82rem;
+    outline: none; transition: border-color 0.3s;
+    appearance: none; width: 100%;
+  }
+  .field-input::placeholder { color: rgba(255,255,255,0.25); }
+  .field-input:focus, .field-select:focus { border-color: var(--rose); }
+  .field-select option { background: var(--charcoal); color: var(--white); }
+  .form-submit {
+    background: var(--rose); color: #fff; border: none;
+    padding: 18px 40px; font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; margin-top: 8px;
+    position: relative; overflow: hidden;
+  }
+  .form-submit::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.1); transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .form-submit:hover::before { transform: translateX(0); }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,0,63,0.35); }
+  .form-note { font-size: 0.65rem; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+
+  /* ─── LAST BANNER ─── */
+  .last-banner {
+    position: relative; height: 520px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .last-banner-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    filter: brightness(0.45) saturate(1.2);
+  }
+  .last-banner-overlay {
+    position: relative; z-index: 2; text-align: center; padding: 0 40px;
+  }
+  .last-banner-tag { font-size: 0.6rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .last-banner-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300;
+    color: var(--white); line-height: 1.1; margin-bottom: 24px;
+  }
+  .last-banner-title em { color: var(--gold-light); font-style: italic; }
+  .last-banner-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080305; padding: 72px 60px 0;
+    border-top: 1px solid var(--border);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+    padding-bottom: 60px; border-bottom: 1px solid var(--border);
+  }
+  .footer-brand .nav-logo { font-size: 2rem; display: inline-block; margin-bottom: 18px; }
+  .footer-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.85; font-weight: 200; max-width: 300px; }
+  .footer-socials { display: flex; gap: 14px; margin-top: 28px; }
+  .social-icon {
+    width: 36px; height: 36px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.75rem; text-decoration: none;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .social-icon:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h5 {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; font-weight: 400;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.3s; font-weight: 200; }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-bottom {
+    padding: 22px 0; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
+  .footer-legal { display: flex; gap: 32px; }
+  .footer-legal a { font-size: 0.62rem; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; }
+  .footer-legal a:hover { color: var(--white); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    nav { padding: 16px 30px; }
+    section { padding: 80px 30px; }
+    .hero-content { padding: 0 30px; }
+    .hero-stats { left: 30px; bottom: 40px; gap: 36px; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .ritual { grid-template-columns: 1fr; }
+    .ritual-img { height: 380px; }
+    .ritual-content { padding: 60px 30px; }
+    .lead-form-section { grid-template-columns: 1fr; }
+    .form-visual { min-height: 320px; }
+    .form-panel { padding: 60px 30px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 700px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero-content { padding: 0 20px; max-width: 100%; }
+    .hero-img { width: 100%; opacity: 0.3; }
+    .hero-stats { left: 20px; bottom: 28px; gap: 24px; }
+    .stat-num { font-size: 1.6rem; }
+    .cat-grid, .product-grid, .testi-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .last-banner { height: auto; padding: 80px 20px; }
+    .last-banner-img { height: 100%; }
+    .products-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">NY<span>K</span>AA</a>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#ritual">Ritual</a></li>
+    <li><a href="#form">Exclusive</a></li>
+  </ul>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- HERO SECTION (First image shown here) -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <img
+    src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1400&q=90&fit=crop"
+    alt="Nykaa luxury beauty"
+    class="hero-img"
+  />
+  <div class="hero-content">
+    <div class="hero-eyebrow">New Collection 2025</div>
+    <h1 class="hero-title">
+      Redefine<br>Your <em>Beautiful</em>
+    </h1>
+    <p class="hero-sub">
+      India's most luxurious beauty destination. Curated skincare, makeup & wellness rituals crafted for the woman who demands only the extraordinary.
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Collection</a>
+      <a href="#form" class="btn-outline">Get Exclusive Access</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">5M+</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2500+</div>
+      <div class="stat-label">Premium Brands</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Authentic Products</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Free Delivery On Orders ₹499+</div>
+    <div class="marquee-item">100% Authentic Products</div>
+    <div class="marquee-item">Exclusive Luxury Brands</div>
+    <div class="marquee-item">Easy Returns & Exchange</div>
+    <div class="marquee-item">Premium Gift Packaging</div>
+    <div class="marquee-item">Free Delivery On Orders ₹499+</div>
+    <div class="marquee-item">100% Authentic Products</div>
+    <div class="marquee-item">Exclusive Luxury Brands</div>
+    <div class="marquee-item">Easy Returns & Exchange</div>
+    <div class="marquee-item">Premium Gift Packaging</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="reveal">
+    <div class="section-tag">Our World</div>
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+    <p class="section-sub">Every ritual begins with the right ingredients. Discover our curated categories, each a gateway to transformative beauty.</p>
+  </div>
+  <div class="cat-grid reveal">
+    <div class="cat-card">
+      <img src="https://i.pinimg.com/1200x/54/37/1b/54371bc8a41290b218e610207110a35b.jpg" alt="Skincare" />
+      <div class="cat-overlay">
+        <div class="cat-name">Skincare</div>
+        <div class="cat-count">420+ Products</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://i.pinimg.com/1200x/cd/c2/aa/cdc2aad2377d6c33f62cef8ffe3b38f7.jpg" alt="Makeup" />
+      <div class="cat-overlay">
+        <div class="cat-name">Makeup</div>
+        <div class="cat-count">650+ Products</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://i.pinimg.com/736x/cb/60/af/cb60af935e964174e31b854e432eda4c.jpg" alt="Fragrance" />
+      <div class="cat-overlay">
+        <div class="cat-name">Fragrance</div>
+        <div class="cat-count">180+ Products</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://i.pinimg.com/1200x/7e/a4/fe/7ea4fe932755e03e7cb0c44fd553f115.jpg" alt="Haircare" />
+      <div class="cat-overlay">
+        <div class="cat-name">Haircare</div>
+        <div class="cat-count">310+ Products</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS (Product images shown here) -->
+<section class="products" id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-tag">Bestsellers</div>
+      <h2 class="section-title">Featured <em>Products</em></h2>
+    </div>
+    <a href="#" class="btn-outline">View All</a>
+  </div>
+  <div class="product-grid reveal">
+    <div class="product-card">
+      <div class="product-badge">New Arrival</div>
+      <img src="https://i.pinimg.com/1200x/94/ef/87/94ef873a401843176c8e883396d8e111.jpg" alt="Serum" class="product-img" />
+      <div class="product-info">
+        <div class="product-brand">Nykaa Naturals</div>
+        <div class="product-name">Vitamin C Brightening Serum</div>
+        <div class="product-footer">
+          <div class="product-price"><s>₹1,299</s> ₹899</div>
+          <button class="product-add">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-badge">Best Seller</div>
+      <img src="https://i.pinimg.com/1200x/17/21/96/172196b63af7ef039d891a0b1158f858.jpg" alt="Lipstick" class="product-img" />
+      <div class="product-info">
+        <div class="product-brand">Nykaa Cosmetics</div>
+        <div class="product-name">So Matte Liquid Lipstick</div>
+        <div class="product-footer">
+          <div class="product-price"><s>₹699</s> ₹499</div>
+          <button class="product-add">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-badge">Luxury</div>
+      <img src="https://i.pinimg.com/736x/56/8a/30/568a30fd9e9f6002e6fb3ede860ec2c5.jpg" alt="Perfume" class="product-img" />
+      <div class="product-info">
+        <div class="product-brand">Nykaa LUXE</div>
+        <div class="product-name">love stuck Noir Eau De Parfum</div>
+        <div class="product-footer">
+          <div class="product-price"><s>₹3,999</s> ₹2,799</div>
+          <button class="product-add">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://i.pinimg.com/736x/bf/04/b6/bf04b6f746c8c135a2d7eb32f22fc63c.jpg" alt="Eye cream" class="product-img" />
+      <div class="product-info">
+        <div class="product-brand">Dermafique</div>
+        <div class="product-name">liquid highlighter</div>
+        <div class="product-footer">
+          <div class="product-price">₹1,650</div>
+          <button class="product-add">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-badge">Limited</div>
+      <img src="https://i.pinimg.com/1200x/04/24/24/0424244905f1508b65e0cb43c77dbddf.jpg" alt="Palette" class="product-img" />
+      <div class="product-info">
+        <div class="product-brand">Nykaa Cosmetics</div>
+        <div class="product-name">Eye Palette</div>
+        <div class="product-footer">
+          <div class="product-price"><s>₹1,199</s> ₹849</div>
+          <button class="product-add">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://i.pinimg.com/1200x/aa/ed/6f/aaed6f01d399f4051efa6b2958c84086.jpg" alt="Face mask" class="product-img" />
+      <div class="product-info">
+        <div class="product-brand">Forest Essentials</div>
+        <div class="product-name">nail lacquer</div>
+        <div class="product-footer">
+          <div class="product-price">₹2,250</div>
+          <button class="product-add">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL SECTION -->
+<section class="ritual" id="ritual">
+  <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=900&q=90&fit=crop" alt="Beauty Ritual" class="ritual-img" />
+  <div class="ritual-content">
+    <div class="section-tag">Your Routine</div>
+    <h2 class="section-title">The Nykaa <em>Ritual</em></h2>
+    <p class="section-sub">Luxury beauty is not an indulgence — it is a ritual of self-respect. Let us guide your journey to radiant skin and absolute confidence.</p>
+    <div class="ritual-steps">
+      <div class="ritual-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-text">
+          <h4>Cleanse & Prep</h4>
+          <p>Begin with our award-winning micellar waters and gentle cleansers to reveal a fresh canvas.</p>
+        </div>
+      </div>
+      <div class="ritual-step reveal">
+        <div class="step-num">02</div>
+        <div class="step-text">
+          <h4>Treat & Nourish</h4>
+          <p>Layer targeted serums and essences formulated with rare botanical actives.</p>
+        </div>
+      </div>
+      <div class="ritual-step reveal">
+        <div class="step-num">03</div>
+        <div class="step-text">
+          <h4>Protect & Perfect</h4>
+          <p>Seal in your ritual with SPF, moisturisers, and a flawless makeup finish.</p>
+        </div>
+      </div>
+    </div>
+    <a href="#products" class="btn-primary">Explore Ritual</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="reveal">
+    <div class="section-tag">Love Letters</div>
+    <h2 class="section-title">What Our <em>Beauties</em> Say</h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The Vitamin C serum transformed my skin in just 3 weeks. I've never felt more confident without makeup."</p>
+      <div class="testi-author">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80&fit=crop&face" class="testi-avatar" alt="Priya" />
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-loc">Mumbai, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Rose Noir is absolutely divine. I get compliments everywhere I go. Worth every single rupee."</p>
+      <div class="testi-author">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80&fit=crop&face" class="testi-avatar" alt="Ananya" />
+        <div>
+          <div class="testi-name">Ananya Kapoor</div>
+          <div class="testi-loc">Delhi, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Nykaa's curation is unmatched. Every product I've tried has been 100% genuine and beautifully packaged."</p>
+      <div class="testi-author">
+        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=100&q=80&fit=crop&face" class="testi-avatar" alt="Shreya" />
+        <div>
+          <div class="testi-name">Shreya Menon</div>
+          <div class="testi-loc">Bangalore, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<div class="lead-form-section" id="form">
+  <div class="form-visual">
+    <img src="https://i.pinimg.com/1200x/f5/6c/f1/f56cf17290ff09b858d3eaf0291970b7.jpg" alt="Nykaa Exclusive" class="form-visual-img" />
+    <div class="form-visual-overlay">
+      <div class="form-visual-text">Unlock <em>Exclusive</em><br>Beauty Privileges</div>
+      <div class="form-visual-sub">Members enjoy early access, curated offers & premium perks</div>
+    </div>
+  </div>
+  <div class="form-panel">
+    <div class="section-tag">Join Us</div>
+    <h2 class="section-title">Become a <em>Member</em></h2>
+    <p class="section-sub">Fill in your details to receive personalised beauty recommendations and exclusive member-only offers.</p>
+    <form class="lead-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field-group">
+          <label class="field-label">Full Name *</label>
+          <input type="text" class="field-input" placeholder="Enter your name" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Email Address *</label>
+          <input type="email" class="field-input" placeholder="your@email.com" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field-group">
+          <label class="field-label">Phone Number *</label>
+          <input type="tel" class="field-input" placeholder="+91 98765 43210" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Beauty Interest *</label>
+          <select class="field-select field-input" required>
+            <option value="" disabled selected>Select your interest</option>
+            <option>Skincare & Anti-Aging</option>
+            <option>Makeup & Colour</option>
+            <option>Haircare & Styling</option>
+            <option>Fragrance & Luxury</option>
+            <option>Wellness & Body</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="form-submit">Claim My Exclusive Access →</button>
+      <div class="form-note">🔒 Your data is safe. We never share your information with third parties.</div>
+    </form>
+  </div>
+</div>
+
+<!-- LAST BANNER (Last image at the bottom) -->
+<div class="last-banner">
+  <img
+    src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1600&q=90&fit=crop"
+    alt="Nykaa final banner"
+    class="last-banner-img"
+  />
+  <div class="last-banner-overlay">
+    <div class="last-banner-tag">✦ Limited Time Offer ✦</div>
+    <h2 class="last-banner-title">Indulge in<br><em>Luxury Beauty</em></h2>
+    <div class="last-banner-btns">
+      <a href="#products" class="btn-primary">Shop Now — Upto 40% Off</a>
+      <a href="#form" class="btn-outline">Get VIP Access</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="nav-logo">NY<span>K</span>AA</a>
+      <p class="footer-desc">India's #1 luxury beauty destination. We believe every woman deserves to feel extraordinary — every single day.</p>
+      <div class="footer-socials">
+        <a class="social-icon" href="#">𝕏</a>
+        <a class="social-icon" href="#">in</a>
+        <a class="social-icon" href="#">𝑓</a>
+        <a class="social-icon" href="#">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">Skincare</a></li>
+        <li><a href="#">Makeup</a></li>
+        <li><a href="#">Fragrance</a></li>
+        <li><a href="#">Haircare</a></li>
+        <li><a href="#">Wellness</a></li>
+        <li><a href="#">Men's Grooming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Nykaa</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press & Media</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Investor Relations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns & Exchange</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Nykaa Beauty Pvt. Ltd. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Welcome to Nykaa VIP!';
+    btn.style.background = '#1a7a3f';
+    btn.style.transform = 'none';
+    setTimeout(() => {
+      btn.textContent = 'Claim My Exclusive Access →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3200);
+  }
+
+  // Navbar shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = 
+      window.scrollY > 50 ? '0 4px 40px rgba(0,0,0,0.5)' : '';
+  });
+</script>
+</body>
+</html>
